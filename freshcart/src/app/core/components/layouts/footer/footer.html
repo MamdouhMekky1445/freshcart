@@ -1,0 +1,75 @@
+<footer class="bg-gray-100">
+  <div class="max-w-screen-xl mx-auto px-4 py-10">
+    <!-- Title + subtitle -->
+    <h2 class="text-2xl font-semibold text-gray-900">Get the FreshCart app</h2>
+    <p class="mt-1 text-gray-500">
+      We will send you a link, open it on your phone to download the app.
+    </p>
+
+    <!-- email form -->
+    <form class="mt-5 flex flex-col sm:flex-row gap-3" novalidate>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Email .."
+        class="flex-1 h-12 rounded-md border border-gray-300 bg-white px-4 focus:outline-none focus:ring-2 focus:ring-green-600"
+      />
+
+      <button type="submit" class="btn btn-main">Share App Link</button>
+    </form>
+
+    <hr class="my-8 border-gray-200" />
+
+    <!-- bottom rows -->
+    <div
+      class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
+    >
+      <!-- Payment partners -->
+      <div class="flex items-center gap-4">
+        <span class="text-gray-600 font-medium">Payment Partners</span>
+        <img
+          src="/images/amazon-pay.png"
+          alt="Amazon Pay"
+          class="h-6"
+          loading="lazy"
+        />
+        <img
+          src="/images/American-Express-Color.png"
+          alt="American Express"
+          class="h-6"
+          loading="lazy"
+        />
+        <img
+          src="/images/mastercard.webp"
+          alt="MasterCard"
+          class="h-6"
+          loading="lazy"
+        />
+        <img src="/images/paypal.png" alt="PayPal" class="h-6" loading="lazy" />
+      </div>
+
+      <!-- App badges -->
+      <div class="flex items-center gap-4">
+        <span class="text-gray-600 font-medium"
+          >Get deliveries with FreshCart</span
+        >
+        <a aria-label="Download on the App Store">
+          <img
+            src="/images/get-apple-store.png"
+            alt="Download on the App Store"
+            class="h-10"
+            loading="lazy"
+          />
+        </a>
+        <a aria-label="Get it on Google Play">
+          <img
+            src="/images/get-google-play.png"
+            alt="Get it on Google Play"
+            class="h-10"
+            loading="lazy"
+          />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,125 @@
+@if (isLoding) {
+<div class="flex justify-center items-center h-64">
+  <div
+    class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-main"
+  ></div>
+</div>
+} @else {
+
+<section class="w-full px-4 sm:px-6 my-4">
+  <div class="mx-auto max-w-6xl">
+    <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 sm:p-8">
+      <!-- Header -->
+      <div
+        class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+      >
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-semibold text-zinc-900">
+            Wishlist :
+          </h1>
+          <p class="mt-1 text-emerald-600 font-medium">
+            Saved items :
+            <span class="font-semibold">{{ wishlist.length }}</span>
+          </p>
+        </div>
+
+        @if (wishlist.length) {
+        <button
+          type="button"
+          class="cursor-pointer inline-flex items-center justify-center rounded-lg border border-red-500 px-4 h-10 text-red-600 hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          (click)="clearWishlist()"
+          [disabled]="!wishlist.length || isLoding"
+          aria-label="Clear wishlist"
+        >
+          <i class="fa-solid fa-trash-can mr-2"></i>
+          Clear Wishlist
+        </button>
+        }
+      </div>
+
+      <!-- Items -->
+      <ul class="mt-6 divide-y divide-zinc-200">
+        @for (product of wishlist; track product._id) {
+        <li class="py-4 sm:py-5">
+          <!-- Make the whole row clickable via <a>; buttons stop navigation -->
+          <a
+            class="block focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded-lg"
+            [routerLink]="['/productdetails', product._id]"
+            aria-label="Open product details"
+          >
+            <div
+              class="flex flex-col gap-4 sm:grid sm:grid-cols-12 sm:items-center"
+            >
+              <!-- Image -->
+              <div class="sm:col-span-2 flex sm:block justify-center">
+                <div
+                  class="h-20 w-20 overflow-hidden rounded-lg border border-zinc-200 bg-white"
+                >
+                  <img
+                    class="h-full w-full object-contain"
+                    [src]="product.imageCover"
+                    [alt]="product.title"
+                  />
+                </div>
+              </div>
+
+              <!-- Title + price + remove -->
+              <div class="sm:col-span-7 min-w-0">
+                <h3 class="text-base font-medium text-zinc-900 truncate">
+                  {{ product.title }}
+                </h3>
+
+                <p class="mt-1 text-emerald-600">
+                  price :
+                  <span class="font-semibold">{{ product.price }}</span>
+                </p>
+
+                <button
+                  type="button"
+                  class="mt-1 inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-red-600"
+                  (click)="
+                    removeFromWishlist(product._id);
+                    $event.preventDefault();
+                    $event.stopPropagation()
+                  "
+                  aria-label="Remove from wishlist"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                  Remove
+                </button>
+              </div>
+
+              <!-- Add to cart -->
+              <div class="sm:col-span-3 sm:flex sm:justify-end">
+                <button
+                  type="button"
+                  class="btn btn-main w-full sm:w-auto"
+                  (click)="
+                    addToCart(product._id);
+                    $event.preventDefault();
+                    $event.stopPropagation()
+                  "
+                  aria-label="Add to cart"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </a>
+        </li>
+        }
+      </ul>
+
+      <!-- Empty state -->
+      @if (!wishlist.length) {
+      <div
+        class="mt-8 rounded-lg border border-dashed border-zinc-300 p-8 text-center text-zinc-500"
+      >
+        Your wishlist is empty.
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+}

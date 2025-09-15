@@ -1,0 +1,51 @@
+<div class="border border-main p-3 relative overflow-hidden group">
+  <!-- 💖 Wishlist (shows on hover) -->
+  <button
+    type="button"
+    class="cursor-pointer absolute top-2 right-2 z-20 rounded-full bg-white/90 p-2 shadow opacity-0 translate-y-1 transition-opacity transition-transform duration-300 group-hover:opacity-100 group-hover:translate-y-0 hover:scale-105"
+    [class.text-rose-500]="isWished"
+    [class.text-zinc-500]="!isWished"
+    [attr.aria-pressed]="isWished"
+    aria-label="Toggle wishlist"
+    (click)="toggleWishlist(product._id, $event)"
+  >
+    <!-- use class bindings (no NgClass import needed) -->
+    <i
+      class="fa-heart"
+      [class.fa-solid]="isWished"
+      [class.fa-regular]="!isWished"
+    ></i>
+  </button>
+
+  <!-- Card clickable area stays below the heart -->
+  <div
+    [routerLink]="['/productdetails', product._id]"
+    class="block relative z-0 cursor-pointer"
+  >
+    <img class="w-full" [src]="product.imageCover" [alt]="product.title" />
+
+    <h4 class="text-main text-2xs">{{ product.category.name }}</h4>
+
+    <h3 class="text-2xs">
+      {{ product.title.split(" ").splice(0, 2).join(" ") }}
+    </h3>
+
+    <div class="row my-5 justify-between items-center">
+      <span>{{ product.price }} EG</span>
+      <span>
+        <i class="fa-solid fa-star text-yellow-400"></i>
+        {{ product.ratingsAverage }}
+      </span>
+    </div>
+  </div>
+
+  <!-- CTA slides up on hover -->
+  <div class="flex justify-center">
+    <button
+      class="cursor-pointer btn btn-main w-full translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-transform transition-opacity ease-in-out duration-500"
+      (click)="addToCart(product._id)"
+    >
+      Add to Cart +
+    </button>
+  </div>
+</div>

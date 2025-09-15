@@ -1,0 +1,169 @@
+@if (isLoding) {
+<div class="flex justify-center items-center h-64">
+  <div
+    class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-main"
+  ></div>
+</div>
+} @else {
+
+<section class="w-full m-4">
+  <div class="mx-auto max-w-6xl">
+    <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 md:p-8">
+      <!-- Header row -->
+      <div
+        class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+      >
+        <div>
+          <h1 class="text-3xl font-semibold text-zinc-900">Shop Cart :</h1>
+
+          <p class="mt-1 text-emerald-600 font-medium">
+            Total Cart Price :
+            <span class="font-semibold">{{
+              cartData?.totalCartPrice | number : "1.0-0"
+            }}</span>
+            EGP
+          </p>
+
+          <!-- Total number of items (distinct products) -->
+          <p class="mt-1 text-zinc-600">
+            Total Items :
+            <span class="font-semibold">{{
+              cartData?.products?.length || 0
+            }}</span>
+          </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <!-- Order Now -->
+          <button
+            type="button"
+            class="btn btn-main h-10 px-4 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            [routerLink]="['/shippingAddress']"
+            [disabled]="!cartData?.products?.length || isLoding"
+            aria-label="Proceed to checkout"
+          >
+            Order Now
+          </button>
+
+          <!-- Clear Cart -->
+          <button
+            type="button"
+            class="cursor-pointer inline-flex items-center justify-center rounded-lg border border-red-500 px-4 h-10 text-red-600 hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            (click)="clearCart()"
+            [disabled]="!cartData?.products?.length || isLoding"
+            aria-label="Clear cart"
+          >
+            <i class="fa-solid fa-trash-can mr-2"></i>
+            Clear Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Items -->
+      <ul class="mt-6 divide-y divide-zinc-200">
+        @for (item of cartData?.products; track item.product._id) {
+        <li class="py-5">
+          <!-- Make the whole row a link -->
+          <a
+            class="block"
+            [routerLink]="['/productdetails', item.product._id]"
+            aria-label="Open product details"
+          >
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <!-- Image -->
+              <div class="shrink-0">
+                <div
+                  class="h-20 w-20 overflow-hidden rounded-lg border border-zinc-200 bg-white"
+                >
+                  <img
+                    class="h-full w-full object-contain"
+                    [src]="item.product.imageCover"
+                    [alt]="item.product.title"
+                  />
+                </div>
+              </div>
+
+              <!-- Title + price + remove -->
+              <div class="min-w-0 flex-1">
+                <h3 class="text-base font-medium text-zinc-900 truncate">
+                  {{ item.product.title }}
+                </h3>
+                <p class="mt-1 text-emerald-600">
+                  price : <span class="font-semibold">{{ item.price }}</span>
+                </p>
+
+                <button
+                  type="button"
+                  class="mt-1 inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-red-600 cursor-pointer"
+                  (click)="
+                    removeProductCart(item.product._id, item.product.title);
+                    $event.preventDefault();
+                    $event.stopPropagation()
+                  "
+                  aria-label="Remove item"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                  Remove
+                </button>
+              </div>
+
+              <!-- Qty controls -->
+              <div class="sm:self-auto self-end flex items-center gap-2">
+                <button
+                  type="button"
+                  class="h-8 w-8 rounded-md border border-emerald-500 text-emerald-600 hover:bg-emerald-50 cursor-pointer"
+                  (click)="
+                    updateProductCartQuantity(
+                      item.product._id,
+                      (item.count = item.count + 1)
+                    );
+                    $event.preventDefault();
+                    $event.stopPropagation()
+                  "
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+
+                <span
+                  class="inline-flex h-8 min-w-8 items-center justify-center rounded-md border border-emerald-500 text-emerald-700 text-sm font-medium px-2"
+                >
+                  {{ item.count }}
+                </span>
+
+                <button
+                  type="button"
+                  class="h-8 w-8 rounded-md border border-emerald-500 text-emerald-600 hover:bg-emerald-50 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  (click)="
+                    updateProductCartQuantity(
+                      item.product._id,
+                      (item.count = item.count - 1)
+                    );
+                    $event.preventDefault();
+                    $event.stopPropagation()
+                  "
+                  [disabled]="item.count <= 1"
+                  aria-label="Decrease quantity"
+                >
+                  -
+                </button>
+              </div>
+            </div>
+          </a>
+        </li>
+        }
+      </ul>
+
+      <!-- Empty state -->
+      @if (!cartData?.products?.length) {
+      <div
+        class="mt-8 rounded-lg border border-dashed border-zinc-300 p-8 text-center text-zinc-500"
+      >
+        Your cart is empty.
+      </div>
+      }
+    </div>
+  </div>
+</section>
+}

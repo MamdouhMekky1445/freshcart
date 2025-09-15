@@ -1,0 +1,34 @@
+<section>
+  <h2 class="text-xl sm:text-2xl font-semibold text-main mb-4">
+    Shop Popular Categories :
+  </h2>
+
+  <owl-carousel-o class="category-carousel owl-theme" [options]="customOptions">
+    @for (category of category_list; track $index) {
+    <ng-template carouselSlide [id]="category._id">
+      <div
+        class="group relative overflow-hidden rounded-xl ring-1 ring-zinc-200 bg-white"
+      >
+        <img
+          class="w-full h-[220px] sm:h-[260px] object-cover transition-transform duration-300 group-hover:scale-105"
+          [src]="category.image"
+          [alt]="category.name"
+          loading="lazy"
+        />
+
+        <!-- subtle gradient for legibility -->
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"
+        ></div>
+
+        <!-- name -->
+        <div class="absolute bottom-0 left-0 right-0 p-3">
+          <h3 class="text-white text-sm sm:text-base font-semibold drop-shadow">
+            {{ category.name }}
+          </h3>
+        </div>
+      </div>
+    </ng-template>
+    }
+  </owl-carousel-o>
+</section>
