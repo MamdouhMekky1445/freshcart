@@ -43,9 +43,8 @@
                 }}</span>
               </p>
               <p class="text-sm text-zinc-600">
-                Buyer:
-                <span class="font-medium">{{ order.user?.name }}</span>
-                · {{ order.user?.email }} · {{ order.user?.phone }}
+                Buyer: <span class="font-medium">{{ order.user?.name }}</span> ·
+                {{ order.user?.email }} · {{ order.user?.phone }}
               </p>
             </div>
 
@@ -164,6 +163,19 @@
       </ul>
 
       } }
+
+      <!-- Back to Home button -->
+      <div class="mt-10 flex justify-center">
+        <a
+          [routerLink]="['/']"
+          class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-white hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          aria-label="Back
+          to Home"
+        >
+          <i class="fa-solid fa-house"></i>
+          Back to Home
+        </a>
+      </div>
     </div>
   </div>
 </section>
